@@ -1,0 +1,15 @@
+# Python / Jupyter
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Data: download it instead of committing (about 50 MB)
+fake_job_postings.csv
+
+# Raw, un-anonymized messages: never commit these
+raw_messages*
+*.private.*
+
+# OS
+.DS_Store
+Thumbs.db
