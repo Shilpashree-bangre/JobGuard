@@ -15,16 +15,28 @@ The output is a documented recommendation (**likely legitimate**, **suspicious**
 | TF-IDF + logistic regression | 0.987 | 0.952 | 0.738 | **0.832** |
 
 * 15,866 postings after removing duplicates (about 4.5% fraudulent), with a stratified 70/15/15 train/dev/test split.
+* Results produced in Google Colab with scikit-learn 1.6.1. Other versions can pick a slightly different threshold, because several thresholds score almost the same F1 on the dev set.
 * `C`, the decision threshold (0.55) and the low-confidence band (±0.15) were tuned on the dev set only. The test set was used once.
 * Test confusion matrix: 79 scams caught, 28 missed, 4 false alarms.
 * The baseline gets about 95% accuracy while catching no scams, which is why results are reported on the fraud class.
+
+## Missed scams: job postings vs. recruiter messages
+
+The classifier was trained on job postings, so it was also tested on 8 real recruiter messages I received (anonymized; expected labels written before testing): 6 scams and 2 genuine messages.
+
+| Source | Scams | Missed by classifier | Missed by full JobGuard (classifier + rules) |
+|---|---|---|---|
+| Job postings (EMSCAD test set) | 107 | 28 (26.2%) | n/a: postings have no answers to the rule questions |
+| Real recruiter messages | 6 | 6 (100%) | 0 |
+
+All 6 message scams scored below 0.27, under the 0.55 threshold. The rules caught all of them: five unsolicited text or WhatsApp offers through R4, and one email asking for a $600 training fee plus a driver's license, EAD and visa through R2 (model probability 0.010). Both genuine messages were rated likely legitimate. With only 8 messages this is a small sample, but it shows that a model trained on 2012–2014 job ads does not transfer to modern recruiter text scams.
 
 ## Repository contents
 
 | File | What it is |
 |---|---|
 | `JobGuard_Classifier.ipynb` | Data cleaning, split, baseline, training, tuning, final test, top features, error analysis, scoring of reserved recruiter messages, missed scams by source |
-| `JobGuard_Rules.xlsx` | Ordered rules with sources, rule tests and the combined system applied to recruiter messages |
+| `JobGuard_Rules.xlsx` | Ordered rules with sources, 8 rule tests, the combined system on 8 real recruiter messages, and missed scams by source |
 | `requirements.txt` | Python packages |
 
 ## How to run
