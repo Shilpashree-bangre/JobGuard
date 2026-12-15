@@ -1,5 +1,7 @@
 # JobGuard: Helping Job Seekers Spot Employment Scams
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Shilpashree-bangre/JobGuard/blob/main/JobGuard_Classifier.ipynb)
+
 JobGuard checks whether a job posting or an unsolicited recruiter message is likely a scam. It combines two techniques:
 
 1. **Supervised text classification:** TF-IDF features + logistic regression, trained on the EMSCAD dataset. It returns `fraudulent` / `legitimate` with a probability.
@@ -41,13 +43,19 @@ All 6 message scams scored below 0.27, under the 0.55 threshold. The rules caugh
 
 ## How to run
 
+**Easiest (no setup):** click **Open in Colab** at the top of this page, then **Runtime → Run all** (click **Run anyway** if Colab shows a warning). The notebook downloads the dataset automatically and takes about 3 minutes.
+
+**Locally:**
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Open `JobGuard_Classifier.ipynb` in VS Code or Jupyter and run all cells. The notebook uses `fake_job_postings.csv` if it is in the folder, and otherwise downloads a public copy.
+Open `JobGuard_Classifier.ipynb` in Jupyter or VS Code and run all cells.
+
+**Rules:** open `JobGuard_Rules.xlsx`. Copy a message's `ml_label` and `p_fraud` from Section 8 of the notebook into the **Messages** sheet and answer the yes/no questions; the result, the rule that fired and its source fill in automatically.
 
 ## Data and sources
 
